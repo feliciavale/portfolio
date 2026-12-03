@@ -489,3 +489,7 @@ dl.particulars dd a { color: var(--rose-deep); }
 .leaf.is-flipped .face.front { visibility: hidden; }
 .leaf:not(.is-flipped) .face.back { visibility: hidden; }
 .book.no-anim .face { transition: none !important; }
+
+/* the Preface's pen-written epigraph */
+.opener .epigraph.hand { font-family: var(--hand); font-style: normal; font-size: 22px; line-height: 1.45; color: var(--rose-deep); transform: rotate(-2deg); }
+.opener .epigraph.hand cite { font-family: var(--fellsc); margin-top: 10px; }

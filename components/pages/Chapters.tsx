@@ -26,7 +26,7 @@ export function Opener({ folio, numeral, title, tale, children }: PageCtx & { nu
 export function PrefaceOpener(ctx: PageCtx) {
   return (
     <Opener {...ctx} numeral="I" title="Preface" tale="in which our heroine is introduced">
-      <p className="epigraph">“Make it work, make it right, make it fast.”<cite>— Kent Beck</cite></p>
+      <p className="epigraph hand">what is done with love<br />is done well<cite>— Vincent van Gogh</cite></p>
     </Opener>
   );
 }
