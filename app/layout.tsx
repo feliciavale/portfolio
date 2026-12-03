@@ -66,6 +66,21 @@ const hand = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://feliciavale.vercel.app"),
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Felicia Valerin — A Storybook Portfolio",
+    title: "Felicia Valerin — Backend & Full-Stack Developer",
+    description: "A storybook portfolio: experience, selected works and CV of Felicia Valerin.",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Felicia Valerin — A Storybook Portfolio" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Felicia Valerin — Backend & Full-Stack Developer",
+    description: "A storybook portfolio: experience, selected works and CV of Felicia Valerin.",
+    images: ["/og.png"],
+  },
   title: "Felicia Valerin — A Storybook Portfolio",
   description:
     "Felicia Valerin — Backend & Full-Stack Developer. A portfolio bound as a fairy-tale storybook: experience, selected works, CV, education and skills.",
