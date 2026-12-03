@@ -456,3 +456,27 @@ dl.particulars dd a { color: var(--rose-deep); }
 .wreath-mono { position: relative; display: flex; align-items: center; justify-content: center; margin: 12px auto 6px; }
 .wreath-mono .orn { position: absolute; inset: 0; margin: 0; }
 .wreath-mono span { position: relative; font-family: var(--script); font-size: 46px; color: var(--rose-deep); line-height: 1; transform: translate(-.19em, .13em); }
+
+/* ---------- phones ---------- */
+/* one page at a time: smaller rose corners, text kept clear of them, room for the home bar */
+.single .pg-corner { width: 76px; height: 76px; opacity: .65; }
+.single .pg-corner.tl { top: 10px; left: 10px; }
+.single .pg-corner.br { bottom: 10px; right: 10px; }
+.single .page { padding: 74px 30px 60px 36px; font-size: 17px; }
+.single .running { top: 28px; left: 96px; right: 28px; font-size: 9px; letter-spacing: .18em; }
+.single .running span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 70%; }
+.single .folio { bottom: 22px; }
+.single h2.title { font-size: 44px; }
+.single h3.entry { font-size: 34px; }
+.single h3.work-title { font-size: 54px; }
+.single .figures b { font-size: 30px; }
+.single .figures small { font-size: 8px; letter-spacing: .1em; }
+
+.nav { height: auto; min-height: 64px; padding-bottom: env(safe-area-inset-bottom); }
+.desk { bottom: calc(64px + env(safe-area-inset-bottom)); }
+@media (max-width: 560px) {
+  .nav { gap: 6px; min-height: 58px; }
+  .nav button { height: 34px; padding: 0 11px; font-size: 9px; letter-spacing: .2em; }
+  .nav button.arrow { padding: 0 10px; font-size: 18px; }
+  .desk { bottom: calc(58px + env(safe-area-inset-bottom)); }
+}

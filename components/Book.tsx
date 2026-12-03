@@ -147,13 +147,17 @@ export default function Book() {
   // ---- layout & scaling ----
   useEffect(() => {
     const layout = () => {
-      const vw = window.innerWidth, vh = window.innerHeight - NAV_H;
-      const single = vw < 820 || vw / vh < 0.95;
+      // measure the real space above the nav bar (it grows by the iPhone home-bar inset)
+      const desk = document.querySelector<HTMLElement>(".desk");
+      const vw = window.innerWidth, vh = desk ? desk.clientHeight : window.innerHeight - NAV_H;
+      // one page at a time on phones and portrait screens, and on short landscape phones
+      const single = vw < 820 || vw / vh < 0.95 || vh < 520;
       let pw: number, ph: number, scale: number;
       if (single) {
         pw = 430;
-        ph = Math.round(Math.min(980, Math.max(600, (pw * (vh - 24)) / (vw - 24))));
-        scale = Math.min((vw - 24) / pw, (vh - 24) / ph);
+        // the page takes the shape of the screen, so it fills it edge to edge
+        ph = Math.round(Math.min(1000, Math.max(560, (pw * (vh - 20)) / (vw - 20))));
+        scale = Math.min((vw - 20) / pw, (vh - 20) / ph);
       } else {
         pw = 540; ph = 760;
         scale = Math.min((vw - 80) / (pw * 2 + 30), (vh - 36) / ph);
