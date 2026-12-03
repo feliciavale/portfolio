@@ -23,18 +23,22 @@ export default function Prologue() {
         <svg className="pro-head" width="250" height="84" aria-hidden><use href="#fx-head" width="100%" height="100%" /></svg>
         <div className="pro-initial">F</div>
         <p className="pro-lead">
-          Once upon a time, in Jakarta, a girl learned to speak to machines.
+          Once upon a time, in Jakarta, there lived a girl with a curious heart.
         </p>
         <div className="pro-line" />
         <p>
-          She studied software engineering at BINUS University, crossed the sea — remotely — to build
-          for a company in New Zealand, and now builds workflow systems for enterprise clients.
+          She asked &ldquo;why?&rdquo; of every machine she met, and listened patiently until it answered.
+          Where others saw a tangle, she saw a thread to follow.
         </p>
         <p>
-          She wrote spells in SQL and JavaScript, taught a model to catch fraud, and made a small app so
-          that friends could split the bill without a quarrel.
+          She loved things made with care &mdash; old books, roses, a well-kept garden &mdash; and believed
+          that what lies hidden should be built as lovingly as what is seen.
         </p>
-        <p>This book is the tale of those works.</p>
+        <p>
+          She gave her time to the elders and to the earth, learned the tongues of faraway lands, and
+          never stopped wondering what waited on the next page.
+        </p>
+        <p>And so her story begins.</p>
       </div>
 
       <div className="pro-foot">
