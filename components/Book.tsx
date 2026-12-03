@@ -37,14 +37,16 @@ const Face = memo(function Face({ pageIdx, side, live }: { pageIdx: number | nul
 type LeafProps = {
   front: number | null; back: number | null;
   flipped: boolean; turning: "fwd" | "back" | undefined; z: number;
-  frontLive: boolean; backLive: boolean; near: boolean;
+  frontLive: boolean; backLive: boolean; near: boolean; hidden: boolean;
 };
 
 /* A leaf only re-renders when its own state changes, so turning one page never re-renders the book. */
-const Leaf = memo(function Leaf({ front, back, flipped, turning, z, frontLive, backLive, near }: LeafProps) {
+const Leaf = memo(function Leaf({ front, back, flipped, turning, z, frontLive, backLive, near, hidden }: LeafProps) {
   const cls = ["leaf", flipped ? "is-flipped" : "", turning ? `is-turning turn-${turning}` : "", near ? "is-near" : ""].join(" ");
+  // Leaves far from the open spread are not drawn at all: on phones, keeping every page
+  // in 3D at once exhausts graphics memory and Safari reloads the tab.
   return (
-    <div className={cls} style={{ zIndex: z }}>
+    <div className={cls} style={{ zIndex: z, display: hidden ? "none" : undefined }}>
       <Face pageIdx={front} side="front" live={frontLive} />
       <Face pageIdx={back} side="back" live={backLive} />
     </div>
@@ -67,6 +69,8 @@ export default function Book() {
   const [leafState, setLeafState] = useState<boolean[]>(() => Array(N / 2).fill(false));
   const [turning, setTurning] = useState<Turning>({});
   const [noAnim, setNoAnim] = useState(false);
+  const [span, setSpan] = useState<[number, number] | null>(null);   // leaves in motion
+  const spanTimer = useRef<number | undefined>(undefined);
   const [ready, setReady] = useState(false);
   const [lightbox, setLightbox] = useState<{ src: string; alt: string; cap: string; doc?: boolean } | null>(null);
   const openCv = useCallback(() => setLightbox({ src: asset(cv.src), alt: "Felicia Valerin's CV", cap: cv.caption, doc: true }), []);
@@ -117,6 +121,11 @@ export default function Book() {
     }
     const ms = flipMs();
     const stagger = Math.min(STAGGER, 700 / seq.length);
+    setSpan((sp) => {
+      const lo = Math.min(from, target), hi = Math.max(from, target);
+      return sp ? [Math.min(sp[0], lo), Math.max(sp[1], hi)] : [lo, hi];
+    });
+    spanTimer.current = window.setTimeout(() => setSpan(null), (seq.length - 1) * stagger + ms + 120);
     seq.forEach((i, k) => {
       const t = window.setTimeout(() => {
         setTurning((tg) => ({ ...tg, [i]: forward ? "fwd" : "back" }));
@@ -300,7 +309,8 @@ export default function Book() {
                   z={z}
                   frontLive={i === flipped}
                   backLive={mode === "spread" && i === flipped - 1}
-                  near={Math.abs(i - flipped) <= 2 || !!turning[i]}
+                  near={Math.abs(i - flipped) <= 1 || !!turning[i]}
+                  hidden={!turning[i] && (span ? i < span[0] - 2 || i > span[1] + 2 : Math.abs(i - flipped) > 2)}
                 />
               );
             })}

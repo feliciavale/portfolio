@@ -45,7 +45,7 @@ export function CvPage({ folio }: PageCtx) {
       <button className="cv-thumb" data-cv aria-label="Open the CV preview">
         <span className="cv-paper">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset(cv.src)} alt="Preview of Felicia Valerin's CV" />
+          <img src={asset(cv.src)} alt="Preview of Felicia Valerin's CV" loading="lazy" decoding="async" />
         </span>
         <Orn name="fl-corner" w={84} h={84} className="cv-crn tl" />
         <Orn name="fl-corner" w={84} h={84} className="cv-crn br" />

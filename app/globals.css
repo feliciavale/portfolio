@@ -87,8 +87,7 @@ b { font-weight: 600; }
 }
 .single .leaf { left: 0; width: 100%; transition: transform var(--flip-ms) var(--flip-ease), opacity .2s linear; }
 .leaf.is-near { will-change: transform; }
-.face { transform: translateZ(0); }
-.face.back { transform: rotateY(180deg) translateZ(0); }
+.face.back { transform: rotateY(180deg); }
 .leaf.is-flipped { transform: rotateY(-180deg); }
 .single .leaf.is-flipped { opacity: 0; transition: transform var(--flip-ms) var(--flip-ease), opacity .25s linear calc(var(--flip-ms) * .55); }
 
