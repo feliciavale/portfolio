@@ -480,3 +480,12 @@ dl.particulars dd a { color: var(--rose-deep); }
   .nav button.arrow { padding: 0 10px; font-size: 18px; }
   .desk { bottom: calc(58px + env(safe-area-inset-bottom)); }
 }
+
+/* ---------- show one side of a leaf at a time ---------- */
+/* Some browsers (notably Safari) ignore backface-visibility, so a turned page's back would show
+   through mirrored. Instead, swap the sides ourselves at the moment the page stands upright:
+   with --flip-ease that is 34.1% of the way through the turn, in either direction. */
+.leaf .face { transition: visibility 0s linear calc(var(--flip-ms) * .341); }
+.leaf.is-flipped .face.front { visibility: hidden; }
+.leaf:not(.is-flipped) .face.back { visibility: hidden; }
+.book.no-anim .face { transition: none !important; }
