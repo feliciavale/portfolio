@@ -34,7 +34,7 @@ export const preface = {
     ["Presently", "Backend Developer Intern, PT ELO Digital Office Indonesia"],
     ["Studying", "B.Sc. Computer Science, BINUS University (2023 – 2027)"],
     ["Based in", "Jakarta Barat, Indonesia"],
-    ["Seeking", "Part-time or freelance roles"],
+    ["Seeking", "Part-time, Full-time or freelance roles"],
   ] as [string, string][],
 };
 
