@@ -16,7 +16,7 @@ export const author = {
   githubUrl: "https://github.com/feliciavale",
   linkedin: "linkedin.com/in/feliciavalerin",
   linkedinUrl: "https://www.linkedin.com/in/feliciavalerin",
-  seeking: "Part-time or freelance roles",
+  seeking: "Part-time, Full-time or freelance roles",
 };
 
 export const cv = {
