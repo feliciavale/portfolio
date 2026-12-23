@@ -23,13 +23,13 @@ export function ProjectText({ folio, id }: PageCtx & { id: string }) {
         </div>
       )}
       <ul className="marks">{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
+      <div className="spacer" />
       {(p.live || p.source) && (
         <div className="refs">
           {p.live && <a className="ref" href={p.live} target="_blank" rel="noopener">Visit the live edition ↗</a>}
           {p.source && <a className="ref" href={p.source} target="_blank" rel="noopener">Source on GitHub ↗</a>}
         </div>
       )}
-      <div className="spacer" />
     </Paper>
   );
 }
@@ -81,9 +81,6 @@ export function TweetiePlate({ folio, plate }: PageCtx & { plate: number }) {
         {tweetieFeatures.map((f, i) => <li key={f}><span>{String(i + 1).padStart(2, "0")}</span>{f}</li>)}
       </ol>
       <div className="spacer" />
-      <div className="refs center-refs">
-        <a className="ref" href={p.live} target="_blank" rel="noopener">See it live ↗</a>
-      </div>
     </Paper>
   );
 }

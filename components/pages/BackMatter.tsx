@@ -9,8 +9,8 @@ const Html = ({ html }: { html: string }) => <li dangerouslySetInnerHTML={{ __ht
 export function Education({ folio }: PageCtx) {
   return (
     <Paper folio={folio} left="IV · Education & Honours">
-      <p className="eyebrow">Chapter IV · in which she studies</p>
-      <h2 className="title">Education &amp; Honours</h2>
+      <p className="eyebrow">Schools, honours & service</p>
+      <h2 className="title">The Studies</h2>
       {education.map((e) => (
         <div className="entry-sm" key={e.school}>
           <h4>{e.school}</h4>
@@ -25,7 +25,6 @@ export function Education({ folio }: PageCtx) {
       <p className="eyebrow" style={{ marginTop: 12 }}>In service</p>
       <ul className="marks">{service.map((h) => <Html key={h} html={h} />)}</ul>
       <div className="spacer" />
-      <Orn name="fl-sprig" w={170} h={36} className="orn" />
     </Paper>
   );
 }
@@ -33,8 +32,8 @@ export function Education({ folio }: PageCtx) {
 export function Skills({ folio }: PageCtx) {
   return (
     <Paper folio={folio} left="V · Skills & Tongues">
-      <p className="eyebrow">Chapter V · her spells & tongues</p>
-      <h2 className="title">Skills &amp; Tongues</h2>
+      <p className="eyebrow">Her spells & tongues</p>
+      <h2 className="title">The Skills</h2>
       <div className="glossary">
         {skills.map((g, i) => (
           <div key={g.title}>
@@ -55,8 +54,8 @@ export function Skills({ folio }: PageCtx) {
 export function Correspondence({ folio }: PageCtx) {
   return (
     <Paper folio={folio} left="VI · Correspondence">
-      <p className="eyebrow">Chapter VI · send word by post</p>
-      <h2 className="title">Correspondence</h2>
+      <p className="eyebrow">Send word by post</p>
+      <h2 className="title">The Letterbox</h2>
       <p>
         I am open to <em>part-time, full-time or freelance</em> work — backend services, API
         integrations, workflow and document automation, or a full-stack build from the database up —

@@ -40,6 +40,9 @@ export const preface = {
 
 export const experience = [
   {
+    id: "elo",
+    ordinal: "Apprenticeship the first",
+    summary: "Workflow systems on an enterprise document platform.",
     role: "Backend Developer Intern",
     org: "PT ELO Digital Office Indonesia",
     dates: "Feb 2026 – Jan 2027",
@@ -57,6 +60,9 @@ export const experience = [
     ] as [string, string][],
   },
   {
+    id: "megabliss",
+    ordinal: "Apprenticeship the second",
+    summary: "New features for Challenz, a mobile app.",
     role: "Application Developer Intern",
     org: "MegaBliss Worldwide · Remote, New Zealand",
     dates: "Oct 2025 – Jan 2026",
@@ -122,7 +128,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "Supabase", "PostGIS", "MapLibre", "Python"],
     summary: "Every cafe in an area of Jabodetabek, on one map.",
     intro:
-      "Find the cafes of Jakarta, Bogor, Depok, Tangerang and Bekasi on one live map. Search an area by name, or use your own location, for addresses and directions.",
+      "A live map of the cafes of Jakarta, Bogor, Depok, Tangerang and Bekasi. Search an area by name, or use your own location, for addresses and directions.",
     figures: [
       ["16,565", "cafes on the map"],
       ["1,839", "confirmed by OpenStreetMap"],
@@ -254,8 +260,8 @@ export const service = [
 
 export const skills: { title: string; items: string[] }[] = [
   { title: "Languages of code", items: ["JavaScript", "TypeScript", "Python", "T-SQL", "PostgreSQL", "Java", "C#"] },
-  { title: "Frameworks & craft", items: ["Node.js", "Express.js", "Next.js", "React", "React Native", "FastAPI", "REST APIs", "JWT / OAuth", "Prisma", "Tailwind CSS", "Chart.js"] },
-  { title: "Data, tools & delivery", items: ["SQL Server", "Supabase", "pandas", "scikit-learn", "XGBoost", "SHAP", "Git", "GitHub Actions", "pytest", "Docker", "Kubernetes", "Helm", "Argo CD", "Prometheus", "Grafana", "OpenTofu", "Vercel"] },
+  { title: "Frameworks & craft", items: ["Node.js", "Express.js", "Next.js", "React", "React Native", "FastAPI", "REST APIs", "JWT / OAuth", "Prisma", "Tailwind CSS", "Chart.js", "MapLibre"] },
+  { title: "Data, tools & delivery", items: ["SQL Server", "Supabase", "PostGIS", "DuckDB", "pandas", "scikit-learn", "XGBoost", "SHAP", "Git", "GitHub Actions", "pytest", "Docker", "Kubernetes", "Helm", "Argo CD", "Prometheus", "Grafana", "OpenTofu", "Vercel"] },
 ];
 
 export const tongues: [string, string][] = [

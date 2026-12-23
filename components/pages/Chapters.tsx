@@ -45,37 +45,61 @@ export function Preface({ folio }: PageCtx) {
         ))}
       </dl>
       <div className="spacer" />
-      <Orn name="fl-sprig" w={170} h={36} className="orn" />
     </Paper>
   );
 }
 
-export function ExperienceMain({ folio }: PageCtx) {
-  const e = experience[0];
+export function ExperienceOpener(ctx: PageCtx) {
+  return (
+    <Opener {...ctx} numeral="II" title="Experience" tale="in which she is apprenticed">
+      <p className="epigraph">
+        Two apprenticeships: an enterprise document platform, and a mobile app.
+      </p>
+    </Opener>
+  );
+}
+
+export function ExperienceIndex({ folio, pageOf }: PageCtx) {
+  const first = experience[0];
   return (
     <Paper folio={folio} left="II · Experience">
-      <p className="eyebrow">Chapter II · in which she is apprenticed</p>
-      <h3 className="entry">{e.role}</h3>
-      <div className="meta">{e.org} <span className="date">{e.dates}</span></div>
-      <ul className="marks">{e.points.map((p, i) => <Html key={i} as="li" html={p} />)}</ul>
+      <p className="eyebrow">The two apprenticeships</p>
+      <h2 className="title">The Roles</h2>
+      <ol className="works-index roles">
+        {experience.map((e, i) => (
+          <li key={e.id}>
+            <a data-goto={e.id}>
+              <span className="wi-num">{["I", "II"][i]}</span>
+              <span className="wi-body">
+                <span className="wi-name">{e.role}</span>
+                <span className="wi-sub">{e.org}</span>
+                <span className="wi-sub">{e.summary}</span>
+                <span className="wi-tech">{e.dates}</span>
+              </span>
+              <span className="pg">{pageOf(e.id)}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <hr className="rule" />
+      <p className="eyebrow">The first, in figures</p>
+      <div className="figures">
+        {first.figures!.map(([n, l]) => <div key={l}><b>{n}</b><small>{l}</small></div>)}
+      </div>
       <div className="spacer" />
     </Paper>
   );
 }
 
-export function ExperienceSecond({ folio }: PageCtx) {
-  const [a, b] = experience;
+export function ExperienceRole({ folio, id }: PageCtx & { id: string }) {
+  const e = experience.find((x) => x.id === id)!;
   return (
     <Paper folio={folio} left="II · Experience">
-      <p className="eyebrow">The internship, in figures</p>
-      <div className="figures">
-        {a.figures!.map(([n, l]) => <div key={l}><b>{n}</b><small>{l}</small></div>)}
-      </div>
-      <Orn name="fl-sprig" w={200} h={42} className="orn" style={{ margin: "4px auto 8px" }} />
-      <h3 className="entry">{b.role}</h3>
-      <div className="meta">{b.org} <span className="date">{b.dates}</span></div>
-      <ul className="marks">{b.points.map((p, i) => <Html key={i} as="li" html={p} />)}</ul>
-      <div className="tech">{b.tech!.map((t) => <span key={t}>{t}</span>)}</div>
+      <p className="eyebrow">{e.ordinal}</p>
+      <h3 className="entry">{e.role}</h3>
+      <div className="meta">{e.org}<span className="date">{e.dates}</span></div>
+      <ul className="marks">{e.points.map((p, i) => <Html key={i} as="li" html={p} />)}</ul>
+      {e.tech && <div className="tech after">{e.tech.map((t) => <span key={t}>{t}</span>)}</div>}
       <div className="spacer" />
     </Paper>
   );
@@ -113,5 +137,29 @@ export function WorksIndex({ folio, pageOf }: PageCtx) {
       </ol>
       <div className="spacer" />
     </Paper>
+  );
+}
+
+export function EducationOpener(ctx: PageCtx) {
+  return (
+    <Opener {...ctx} numeral="IV" title="Education &amp; Honours" tale="in which she studies">
+      <p className="epigraph">Two schools, one hackathon final, and time given in service.</p>
+    </Opener>
+  );
+}
+
+export function SkillsOpener(ctx: PageCtx) {
+  return (
+    <Opener {...ctx} numeral="V" title="Skills &amp; Tongues" tale="in which her spells are written down">
+      <p className="epigraph">The tools she works with, and the four languages she speaks.</p>
+    </Opener>
+  );
+}
+
+export function CorrespondenceOpener(ctx: PageCtx) {
+  return (
+    <Opener {...ctx} numeral="VI" title="Correspondence" tale="in which letters are exchanged">
+      <p className="epigraph">Open to part-time, full-time or freelance work.</p>
+    </Opener>
   );
 }
