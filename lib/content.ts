@@ -87,8 +87,36 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "sentinel",
+    id: "chatterbox",
     ordinal: "Work the first",
+    name: "Chatter Box",
+    subtitle: "Real-Time Chat, Run Like a Service",
+    tech: ["Docker", "Kubernetes", "Argo\u00a0CD", "OpenTofu", "Node.js", "Vue"],
+    summary: "A real-time chat app, built, shipped and watched like a live service.",
+    intro:
+      "A real-time chat app with boxes, channels and private messages, and everything a live service needs around it: checked on every push, deployed to Kubernetes from Git, watched on dashboards, and rebuilt from code with one command.",
+    figures: [
+      ["0", "failed of 47,866 requests"],
+      ["2 → 5", "API copies, on demand"],
+      ["50 ms", "p95 with 300 users"],
+    ],
+    points: [
+      "Vue front end; Node.js and Socket.IO API in several copies, joined through Redis.",
+      "GitHub Actions on every push: tests on real PostgreSQL and Redis, a trial deploy, a Trivy scan.",
+      "Helm chart with an autoscaler; Argo CD deploys from Git; Prometheus, Grafana and Loki watch it.",
+      "Platform kept as code in OpenTofu; the live cluster was imported without a reinstall.",
+    ],
+    source: "https://github.com/feliciavale/chatterbox",
+    plates: [
+      { src: "/img/chatterbox-chat.png", alt: "Chatter Box: a box's #general channel with messages, the box list and members", caption: "A box’s channel.", position: "left top" },
+      { src: "/img/chatterbox-mobile.png", alt: "Chatter Box chat on a phone-sized screen", caption: "On a phone." },
+      { src: "/img/chatterbox-autoscaling.png", alt: "Grafana dashboard during a 300-user load test: API copies rise from 2 to 5 and fall back to 2", caption: "The autoscaler at work." },
+      { src: "/img/chatterbox-pipeline.png", alt: "Diagram: git push, GitHub repository, GitHub Actions, container registry, Argo CD, Chatter Box in Kubernetes", caption: "From git push to the cluster." },
+    ],
+  },
+  {
+    id: "sentinel",
+    ordinal: "Work the second",
     name: "Sentinel",
     subtitle: "Fraud Detection Platform",
     tech: ["Python", "FastAPI", "XGBoost", "SHAP", "Next.js", "TypeScript"],
@@ -116,7 +144,7 @@ export const projects: Project[] = [
   },
   {
     id: "brokebuddies",
-    ordinal: "Work the second",
+    ordinal: "Work the third",
     name: "BrokeBuddies",
     subtitle: "Split the Bill",
     tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Auth.js", "Gemini API"],
@@ -140,7 +168,7 @@ export const projects: Project[] = [
   },
   {
     id: "tweetie",
-    ordinal: "Work the third",
+    ordinal: "Work the fourth",
     name: "Tweetie",
     subtitle: "A Social Network",
     tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Zod"],
@@ -158,7 +186,7 @@ export const projects: Project[] = [
   },
   {
     id: "leafy",
-    ordinal: "Work the fourth",
+    ordinal: "Work the fifth",
     name: "Leafy",
     subtitle: "Plant Detection",
     tech: ["React Native", "Expo", "TensorFlow.js", "Wikipedia API"],
@@ -198,7 +226,7 @@ export const service = [
 export const skills: { title: string; items: string[] }[] = [
   { title: "Languages of code", items: ["JavaScript", "TypeScript", "Python", "T-SQL", "PostgreSQL", "Java", "C#"] },
   { title: "Frameworks & craft", items: ["Node.js", "Express.js", "Next.js", "React", "React Native", "FastAPI", "REST APIs", "JWT / OAuth", "Prisma", "Tailwind CSS", "Chart.js"] },
-  { title: "Data & tools", items: ["SQL Server", "Supabase", "pandas", "scikit-learn", "XGBoost", "SHAP", "Git", "GitHub Actions", "pytest", "Vercel"] },
+  { title: "Data, tools & delivery", items: ["SQL Server", "Supabase", "pandas", "scikit-learn", "XGBoost", "SHAP", "Git", "GitHub Actions", "pytest", "Docker", "Kubernetes", "Helm", "Argo CD", "Prometheus", "Grafana", "OpenTofu", "Vercel"] },
 ];
 
 export const tongues: [string, string][] = [

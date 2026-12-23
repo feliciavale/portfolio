@@ -83,9 +83,9 @@ export function ExperienceSecond({ folio }: PageCtx) {
 
 export function WorksOpener(ctx: PageCtx) {
   return (
-    <Opener {...ctx} numeral="III" title="Selected Works" tale="in which four enchantments are made">
+    <Opener {...ctx} numeral="III" title="Selected Works" tale="in which five enchantments are made">
       <p className="epigraph">
-        Four works, each given a spread: the tale on the left, its plates on the right.
+        Five works, each given a spread: the tale on the left, its plates on the right.
       </p>
     </Opener>
   );
@@ -94,13 +94,13 @@ export function WorksOpener(ctx: PageCtx) {
 export function WorksIndex({ folio, pageOf }: PageCtx) {
   return (
     <Paper folio={folio} left="III · Selected Works">
-      <p className="eyebrow">The four enchantments</p>
+      <p className="eyebrow">The five enchantments</p>
       <h2 className="title">The Works</h2>
       <ol className="works-index">
         {projects.map((p, i) => (
           <li key={p.id}>
             <a data-goto={p.id}>
-              <span className="wi-num">{["I", "II", "III", "IV"][i]}</span>
+              <span className="wi-num">{["I", "II", "III", "IV", "V"][i]}</span>
               <span className="wi-body">
                 <span className="wi-name">{p.name}</span>
                 <span className="wi-sub">{p.summary}</span>
