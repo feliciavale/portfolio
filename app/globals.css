@@ -288,12 +288,12 @@ hr.rule { border: 0; height: 1px; background: linear-gradient(90deg, transparent
 /* works index */
 .works-index { list-style: none; padding: 0; margin: 6px 0 0; }
 .works-index li + li { border-top: 1px solid var(--rule); }
-.works-index a { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; padding: 12px 0; text-decoration: none; cursor: pointer; align-items: baseline; transition: background .25s, padding .25s; }
+.works-index a { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; padding: 7px 0; text-decoration: none; cursor: pointer; align-items: baseline; transition: background .25s, padding .25s; }
 .works-index a:hover { background: rgba(181, 133, 127, .12); padding-left: 6px; padding-right: 6px; }
 .wi-num { font-family: var(--fell); font-size: 18px; color: var(--rose); }
 .wi-body { display: flex; flex-direction: column; }
-.wi-name { font-family: var(--script); font-size: 36px; line-height: 1.1; color: var(--rose-deep); }
-.wi-sub { font-style: italic; font-size: 17px; color: var(--ink); }
+.wi-name { font-family: var(--script); font-size: 32px; line-height: 1.05; color: var(--rose-deep); }
+.wi-sub { font-style: italic; font-size: 16px; line-height: 1.3; color: var(--ink); }
 .wi-tech { font-family: var(--caps); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--taupe); margin-top: 3px; }
 .works-index .pg { font-family: var(--fell); font-style: italic; font-size: 18px; color: var(--taupe); }
 

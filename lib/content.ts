@@ -115,8 +115,37 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "sentinel",
+    id: "cafelingo",
     ordinal: "Work the second",
+    name: "Cafélingo",
+    subtitle: "A Cafe Finder for Jabodetabek",
+    tech: ["Next.js", "Supabase", "PostGIS", "MapLibre", "Python"],
+    summary: "Every cafe in an area of Jabodetabek, on one map.",
+    intro:
+      "Find the cafes of Jakarta, Bogor, Depok, Tangerang and Bekasi on one live map. Search an area by name, or use your own location, for addresses and directions.",
+    figures: [
+      ["16,565", "cafes on the map"],
+      ["1,839", "confirmed by OpenStreetMap"],
+      ["970", "kelurahan and desa"],
+    ],
+    points: [
+      "Whole-area search in PostGIS: “Tanjung Duren” finds every cafe inside its official boundary.",
+      "Forgiving search with pg_trgm: “alam sutra” still finds Alam Sutera, and areas with more cafes rank first.",
+      "A Python and DuckDB pipeline merges duplicates and checks Overture Maps pins against OpenStreetMap.",
+      "Visitors can report a wrong pin or a closed cafe, in a table only the owner can read.",
+    ],
+    live: "https://cafelingo.vercel.app",
+    source: "https://github.com/feliciavale/cafelingo",
+    plates: [
+      { src: "/img/cafelingo-map.png", alt: "Cafélingo showing the 136 cafes in Tanjung Duren, as a list and as pins on a map", caption: "The map and its list.", position: "left top" },
+      { src: "/img/cafelingo-area.png", alt: "The boundary of Tanjung Duren drawn on the map with a pin for every cafe inside it", caption: "A whole area, outlined." },
+      { src: "/img/cafelingo-search.png", alt: "Cafélingo search box, quick areas, radius setting and list of cafes", caption: "Search and results." },
+      { src: "/img/cafelingo-cafe.png", alt: "Details of one cafe: its address, a note that OpenStreetMap confirms the location, and a directions button", caption: "One cafe, confirmed.", position: "right bottom" },
+    ],
+  },
+  {
+    id: "sentinel",
+    ordinal: "Work the third",
     name: "Sentinel",
     subtitle: "Fraud Detection Platform",
     tech: ["Python", "FastAPI", "XGBoost", "SHAP", "Next.js", "TypeScript"],
@@ -144,7 +173,7 @@ export const projects: Project[] = [
   },
   {
     id: "brokebuddies",
-    ordinal: "Work the third",
+    ordinal: "Work the fourth",
     name: "BrokeBuddies",
     subtitle: "Split the Bill",
     tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Auth.js", "Gemini API"],
@@ -168,7 +197,7 @@ export const projects: Project[] = [
   },
   {
     id: "tweetie",
-    ordinal: "Work the fourth",
+    ordinal: "Work the fifth",
     name: "Tweetie",
     subtitle: "A Social Network",
     tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Zod"],
@@ -186,7 +215,7 @@ export const projects: Project[] = [
   },
   {
     id: "leafy",
-    ordinal: "Work the fifth",
+    ordinal: "Work the sixth",
     name: "Leafy",
     subtitle: "Plant Detection",
     tech: ["React Native", "Expo", "TensorFlow.js", "Wikipedia API"],

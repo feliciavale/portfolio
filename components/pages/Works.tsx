@@ -4,7 +4,7 @@ import { leafySpecies, projects, tweetieFeatures, type Project } from "@/lib/con
 import type { PageCtx } from "./types";
 import { asset } from "@/lib/asset";
 
-const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI"];
+const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII"];
 
 const byId = (id: string) => projects.find((p) => p.id === id)!;
 

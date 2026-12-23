@@ -40,14 +40,16 @@ export const PAGES: PageDef[] = [
   // each work is one spread: the account on the left, the plates on the right
   { type: "paper", label: "Chatter Box", anchor: "chatterbox", render: (c) => <ProjectText {...c} id="chatterbox" /> },
   { type: "paper", label: "Chatter Box · plates", render: (c) => <ProjectPlates {...c} id="chatterbox" firstPlate={1} /> },
+  { type: "paper", label: "Cafélingo", anchor: "cafelingo", render: (c) => <ProjectText {...c} id="cafelingo" /> },
+  { type: "paper", label: "Cafélingo · plates", render: (c) => <ProjectPlates {...c} id="cafelingo" firstPlate={5} /> },
   { type: "paper", label: "Sentinel", anchor: "sentinel", render: (c) => <ProjectText {...c} id="sentinel" /> },
-  { type: "paper", label: "Sentinel · plates", render: (c) => <ProjectPlates {...c} id="sentinel" firstPlate={5} /> },
+  { type: "paper", label: "Sentinel · plates", render: (c) => <ProjectPlates {...c} id="sentinel" firstPlate={9} /> },
   { type: "paper", label: "BrokeBuddies", anchor: "brokebuddies", render: (c) => <ProjectText {...c} id="brokebuddies" /> },
-  { type: "paper", label: "BrokeBuddies · plates", render: (c) => <ProjectPlates {...c} id="brokebuddies" firstPlate={9} /> },
+  { type: "paper", label: "BrokeBuddies · plates", render: (c) => <ProjectPlates {...c} id="brokebuddies" firstPlate={13} /> },
   { type: "paper", label: "Tweetie", anchor: "tweetie", render: (c) => <ProjectText {...c} id="tweetie" /> },
-  { type: "paper", label: "Tweetie · plate", render: (c) => <TweetiePlate {...c} plate={13} /> },
+  { type: "paper", label: "Tweetie · plate", render: (c) => <TweetiePlate {...c} plate={17} /> },
   { type: "paper", label: "Leafy", anchor: "leafy", render: (c) => <ProjectText {...c} id="leafy" /> },
-  { type: "paper", label: "Leafy · plate", render: (c) => <LeafyPlate {...c} plate={14} /> },
+  { type: "paper", label: "Leafy · plate", render: (c) => <LeafyPlate {...c} plate={18} /> },
 
   // education and skills face each other on one spread
   { type: "paper", label: "IV · Education & Honours", anchor: "education", render: (c) => <Education {...c} /> },
